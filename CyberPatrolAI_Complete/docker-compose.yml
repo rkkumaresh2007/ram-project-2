@@ -1,0 +1,11 @@
+services:
+  cyberpatrol:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /app/data/cyberpatrol.db
+      ENABLE_OLLAMA: "false"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
